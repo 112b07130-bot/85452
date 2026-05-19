@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivago 聰明旅人計畫 | 免費領取 2026 省錢聖經</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,127,175,0.7), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .trivago-blue { color: #007faf; }
+        .trivago-blue-bg { background-color: #007faf; }
+        .trivago-orange { color: #f48f00; }
+        .trivago-orange-bg { background-color: #f48f00; }
+        .trivago-orange-bg:hover { background-color: #d67d00; }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50 py-4 px-6 flex justify-between items-center">
+        <div class="text-3xl font-extrabold tracking-tighter">
+            <span class="trivago-blue">tri</span><span class="trivago-orange">va</span><span style="color: #c94a38;">go</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-gray-600 font-medium">
+            <a href="#ta-analysis" class="hover:trivago-blue">客群分析</a>
+            <a href="#ebook-content" class="hover:trivago-blue">電子書章節</a>
+            <a href="#sales-strategy" class="hover:trivago-blue">比價策略</a>
+        </div>
+        <a href="#signup" class="trivago-orange-bg text-white px-5 py-2 rounded-full font-bold text-sm transition">免費領取手冊</a>
+    </nav>
+
+    <header id="signup" class="hero-bg text-white py-24 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">2026 獨家限定</span>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                別再當訂房冤大頭！<br>
+                <span class="text-yellow-400">省下 35% 房費</span>，你的旅程可以更奢華。
+            </h1>
+            <p class="text-lg md:text-xl mb-10 text-gray-100 max-w-2xl mx-auto">
+                揭秘全球飯店比價黑盒，從破解動態加價到黃金預訂時間。10 萬名聰明旅人都在用的《省錢聖經》，現在開放限時免費下載。
+            </p>
+
+            <div id="lead-form-container" class="bg-white p-8 rounded-2xl shadow-2xl max-w-md mx-auto text-gray-800">
+                <h3 class="text-2xl font-bold mb-2">獲取您的免費 PDF</h3>
+                <p class="text-gray-500 mb-6 text-sm">輸入 Email，我們將立即發送電子書下載連結至您的信箱</p>
+                <form id="leadForm" class="space-y-4">
+                    <div class="text-left">
+                        <label class="block text-sm font-bold mb-1">您的暱稱</label>
+                        <input type="text" id="name" placeholder="例如：聰明旅人小明" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-sm font-bold mb-1">電子郵件</label>
+                        <input type="email" id="email" placeholder="name@email.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    </div>
+                    <button type="submit" class="w-full trivago-orange-bg text-white font-bold py-4 rounded-lg transition duration-300 shadow-lg text-lg">
+                        <i class="fas fa-download mr-2"></i> 立即免費下載電子書
+                    </button>
+                </form>
+                <p class="text-xs text-gray-400 mt-4 italic">※ 點擊下載即代表同意接受 trivago 的聰明旅遊資訊郵件</p>
+            </div>
+
+            <div id="success-container" class="hidden-section bg-green-50 p-8 rounded-2xl shadow-2xl max-w-md mx-auto text-gray-800">
+                <div class="text-green-500 text-5xl mb-4"><i class="fas fa-check-circle"></i></div>
+                <h3 class="text-2xl font-bold mb-2 text-green-700">發送成功！</h3>
+                <p class="text-gray-600 mb-6">我們已將電子書發送至您的信箱。您也可以點擊下方按鈕直接預覽與下載：</p>
+                
+                <a id="downloadLink" href="https://你的雲端儲存空間網址/trivago_savings_bible_2026.pdf" 
+                   download="trivago_2026_省錢聖經.pdf" target="_blank"
+                   class="block w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-lg text-center transition shadow-lg">
+                    <i class="fas fa-file-pdf mr-2"></i> 立即點此開啟 PDF
+                </a>
+                
+                <p class="mt-4 text-sm font-bold trivago-blue">下一場省錢旅行就從現在開始！</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="ta-analysis" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">專為三種旅人打造的比價體驗</h2>
+            <p class="text-gray-500">無論您的需求為何，Trivago 都能為您找到最理想的平衡點</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover transition duration-300">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-wallet text-2xl trivago-blue"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">精打細算小資族</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">同步比對 200+ 訂房網站，確保你拿到的是「全網最低價」。省下的錢夠你多玩兩天，或升級一頓豪華晚餐！</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 追求 CP 值極大化</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 一鍵找出最低房價</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover transition duration-300">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-home text-2xl trivago-orange"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">家庭安心出遊者</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">整合數百萬則真實住客評論與高清設施圖，杜絕飯店「照騙」，讓全家老小住得安心、玩得開心。</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 重視真實評價與空間</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 快速篩選親子設施</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover transition duration-300">
+                <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-briefcase text-2xl text-gray-700"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">忙碌商務/極簡客</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">極簡介面、一鍵過濾。無須開啟數十個標籤頁，3 分鐘內搞定交通最便利的理想飯店。</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 講求預訂效率與地理位置</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 智能地圖精確定位</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="ebook-content" class="bg-blue-50 py-20 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 leading-tight">這份免費 PDF 手冊<br>將改變您的旅行觀念</h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-lg">破解動態加價機制</h4>
+                            <p class="text-gray-600">教您如何避開 OTA 的 Cookie 追蹤，防止因反覆查看而導致的「人為漲價」。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-lg">三段式比價法</h4>
+                            <p class="text-gray-600">從廣搜、篩選到最終含稅價確認，SOP 流程保證拿到全網最低價。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-lg">72 小時黃金預訂律</h4>
+                            <p class="text-gray-600">揭秘城市飯店何時會釋出「最後一刻」的跳水出清價格。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative">
+                <div class="bg-white p-4 shadow-2xl rounded-lg transform rotate-2 hover:rotate-0 transition duration-500 border border-gray-200">
+                    <div class="bg-blue-600 py-20 px-10 text-white text-center rounded">
+                        <h3 class="text-2xl font-bold mb-4">2026 全球旅遊<br>省錢聖經</h3>
+                        <div class="w-20 h-1 bg-yellow-400 mx-auto mb-4"></div>
+                        <p class="text-sm opacity-80">破解飯店不說的低價秘密</p>
+                        <div class="mt-12 flex justify-center space-x-2">
+                             <div class="w-2 h-2 bg-white rounded-full"></div>
+                             <div class="w-2 h-2 bg-white rounded-full"></div>
+                             <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-yellow-400 text-gray-900 px-6 py-4 rounded-lg font-bold shadow-lg">
+                    4 大章節，10 分鐘速讀
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sales-strategy" class="py-20 px-6 max-w-5xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-12">為何 10 萬名專業旅人首選 Trivago？</h2>
+        <div class="grid md:grid-cols-2 gap-12 text-left">
+            <div class="flex gap-4">
+                <i class="fas fa-search-plus text-3xl trivago-blue"></i>
+                <div>
+                    <h4 class="font-bold text-xl mb-2">極致透明的價差圖</h4>
+                    <p class="text-gray-600">我們一次掃描數百個訂房網站，讓您一眼看穿同一間客房在各平台的價差，不再被行銷語言矇騙。</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <i class="fas fa-shield-alt text-3xl trivago-orange"></i>
+                <div>
+                    <h4 class="font-bold text-xl mb-2">真實評論庫整合</h4>
+                    <p class="text-gray-600">不只看照片，我們為您整合全球各大平台的住客真實心聲，讓您對住宿環境有最正確的期待。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-16 bg-gray-100 p-8 rounded-2xl">
+            <h4 class="font-bold mb-6">不同地區使用比價後的平均省錢比例</h4>
+            <div class="space-y-4">
+                <div class="flex items-center">
+                    <span class="w-24 text-sm font-bold">曼谷/度假</span>
+                    <div class="flex-grow bg-white h-6 rounded-full overflow-hidden">
+                        <div class="bg-blue-600 h-full w-[42%] flex items-center justify-end px-3 text-[10px] text-white">42% OFF</div>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="w-24 text-sm font-bold">東京/商務</span>
+                    <div class="flex-grow bg-white h-6 rounded-full overflow-hidden">
+                        <div class="bg-orange-500 h-full w-[28%] flex items-center justify-end px-3 text-[10px] text-white">28% OFF</div>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="w-24 text-sm font-bold">歐美/熱門</span>
+                    <div class="flex-grow bg-white h-6 rounded-full overflow-hidden">
+                        <div class="bg-gray-700 h-full w-[15%] flex items-center justify-end px-3 text-[10px] text-white">15% OFF</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-200 py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-2xl font-extrabold tracking-tighter">
+                <span class="trivago-blue">tri</span><span class="trivago-orange">va</span><span style="color: #c94a38;">go</span>
+            </div>
+            <div class="flex space-x-6 text-gray-500 text-sm font-medium">
+                <a href="#" class="hover:text-blue-600">服務條款</a>
+                <a href="#" class="hover:text-blue-600">隱私政策</a>
+                <a href="#" class="hover:text-blue-600">廣告策略</a>
+                <a href="#" class="hover:text-blue-600">聯繫我們</a>
+            </div>
+            <div class="text-gray-400 text-xs text-center md:text-right">
+                &copy; 2026 Trivago Marketing Strategy Portfolio.<br>
+                所有商標與配色皆為行銷模擬與案例展示用途。
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const downloadUrl = document.getElementById('downloadLink').href;
+
+            if(name && email) {
+                // 1. 隱藏表單區，顯示成功下載區
+                document.getElementById('lead-form-container').classList.add('hidden-section');
+                document.getElementById('success-container').classList.remove('hidden-section');
+                
+                // 2. 自動在背景開啟下載（大部分瀏覽器會彈出下載視窗）
+                window.open(downloadUrl, '_blank');
+                
+                // 3. 平滑滾動到成功訊息位置
+                document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
+                
+                console.log('Lead Collected:', { name, email });
+            }
+        });
+    </script>
+
+</body>
+</html>
